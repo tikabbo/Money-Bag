@@ -77,7 +77,8 @@ input,select{background:var(--bg);border:1px solid var(--line);border-radius:12p
 /* ===== কনফিগ: Google Cloud থেকে পাওয়া Client ID এখানে বসাও ===== */
 const CID='YOUR_CLIENT_ID.apps.googleusercontent.com';
 /* ================================================================ */
-const $=s=>document.querySelector(s),K='mb_data',uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+let K=localStorage.mb_key||'mb_data';
+const $=s=>document.querySelector(s),uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 const today=()=>new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const def=()=>({v:1,updated:0,accounts:[],tx:[],dues:[],budget:{total:0,cats:{}},set:{theme:'auto',cur:'৳',name:''},cats:{expense:['খাবার','যাতায়াত','বাজার','বিল','বাসা ভাড়া','স্বাস্থ্য','শিক্ষা','বিনোদন','কেনাকাটা','অন্যান্য'],income:['বেতন','ব্যবসা','উপহার','অন্যান্য']}});
@@ -160,7 +161,8 @@ function addCat(ty){const v=(prompt('নতুন ক্যাটেগরির
 /* ---------- PIN লক ---------- */
 const hash=async p=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode('mb'+p)))].map(x=>x.toString(16).padStart(2,'0')).join('');
 let un=!localStorage.mb_pin;
-const lock=()=>$('#lock').innerHTML=un?'':`<div class="lk">${logo()}<h3>PIN দিয়ে খোলো</h3><input type="password" inputmode="numeric" maxlength="6" oninput="chk(this)" autofocus></div>`;
+const lock=()=>$('#lock').innerHTML=!localStorage.mb_mode?`<div class="lk">${logo()}<h3>স্বাগতম</h3><p class="mut" style="max-width:290px">লগইন করলে তোমার হিসাব শুধু তোমার Google অ্যাকাউন্টে থাকবে। অন্য কেউ ঢুকলে তার হিসাব আলাদা হবে, তুমি বা সে কেউ কারও ডেটা দেখতে পারবে না।</p><button class="btn" onclick="gLogin()">Google দিয়ে লগইন</button><button class="lnk" onclick="guest()">লগইন ছাড়া চালাও (শুধু এই ডিভাইসে)</button></div>`:un?'':`<div class="lk">${logo()}<h3>PIN দিয়ে খোলো</h3><input type="password" inputmode="numeric" maxlength="6" oninput="chk(this)" autofocus></div>`;
+function guest(){localStorage.mb_mode='guest';K='mb_data';localStorage.mb_key=K;try{D=Object.assign(def(),JSON.parse(localStorage.getItem(K)))}catch(e){D=def()}lock();render()}
 async function chk(i){if(i.value.length>=4&&await hash(i.value)==localStorage.mb_pin){un=true;lock()}else if(i.value.length>=6){i.value='';toast('ভুল PIN')}}
 async function setPin(){const p=prompt('নতুন PIN (৪ থেকে ৬ সংখ্যা)');if(p===null)return;if(!/^\d{4,6}$/.test(p))return toast('৪-৬ সংখ্যার PIN দাও');localStorage.mb_pin=await hash(p);toast('PIN সেট হয়েছে');render()}
 
@@ -178,13 +180,17 @@ function gLogin(){gInit();if(!tc)return toast(CID.startsWith('YOUR')?'Client ID 
 const gf=(u,o={})=>fetch(u,{...o,headers:{...o.headers,Authorization:'Bearer '+tok}}).then(r=>{if(!r.ok)throw r.status;return r});
 const find=async()=>(await(await gf('https://www.googleapis.com/drive/v3/files?spaces=appDataFolder&q='+encodeURIComponent("name='moneybag.json'")+'&fields=files(id)')).json()).files[0];
 async function up(){const x=await find(),b='mbx',meta=x?{}:{name:'moneybag.json',parents:['appDataFolder']};await gf('https://www.googleapis.com/upload/drive/v3/files'+(x?'/'+x.id:'')+'?uploadType=multipart',{method:x?'PATCH':'POST',headers:{'Content-Type':'multipart/related; boundary='+b},body:`--${b}\r\nContent-Type: application/json\r\n\r\n${JSON.stringify(meta)}\r\n--${b}\r\nContent-Type: application/json\r\n\r\n${JSON.stringify(D)}\r\n--${b}--`})}
-async function onLogin(){try{localStorage.mb_mail=(await(await gf('https://www.googleapis.com/oauth2/v2/userinfo')).json()).email||'';const x=await find();
+async function onLogin(){try{const em=(await(await gf('https://www.googleapis.com/oauth2/v2/userinfo')).json()).email||'';localStorage.mb_mail=em;const nk='mb_u_'+em;
+if(K!=nk){const old=D;K=nk;localStorage.mb_key=K;let l;try{l=JSON.parse(localStorage.getItem(K))}catch(e){}D=Object.assign(def(),l||{});
+if(localStorage.mb_mode=='guest'&&!D.tx.length&&!D.accounts.length&&(old.tx.length||old.accounts.length)&&confirm('এই ডিভাইসের ডেটা তোমার অ্যাকাউন্টে নেবে?'))D=Object.assign(def(),old,{updated:Date.now()});localStorage.setItem(K,JSON.stringify(D))}
+localStorage.mb_mode='g';lock();render();const x=await find();
 if(x){const c=await(await gf('https://www.googleapis.com/drive/v3/files/'+x.id+'?alt=media')).json();
 if((c.updated||0)>D.updated){if((!D.tx.length&&!D.accounts.length)||confirm('তোমার Drive-এ নতুন ডেটা পাওয়া গেছে। এটা এই ডিভাইসে রিস্টোর করবো?')){D=Object.assign(def(),c);localStorage.setItem(K,JSON.stringify(D))}else await up()}else if((c.updated||0)<D.updated)await up()}else await up();
 setSt('✓ সিঙ্ক হয়েছে')}catch(e){setSt('সিঙ্ক ব্যর্থ')}}
 const cloudClick=()=>tok?gSync():gLogin();
 async function gSync(){if(!tok)return gLogin();try{await up();setSt('✓ সিঙ্ক হয়েছে')}catch(e){setSt('সিঙ্ক ব্যর্থ')}}
-function gOut(){if(!confirm('লগআউট করবে? এই ডিভাইসের ডেটা থেকে যাবে।'))return;if(tok&&window.google)google.accounts.oauth2.revoke(tok);tok=null;delete localStorage.mb_link;delete localStorage.mb_mail;st='';render()}
+async function gOut(){if(!confirm('লগআউট করবে? ডেটা তোমার Drive-এ থাকবে, আবার লগইন করলেই ফিরে আসবে। এই ডিভাইস থেকে কপিটা মুছে যাবে।'))return;try{if(tok)await up()}catch(e){if(!confirm('সিঙ্ক হয়নি, তাই নতুন লেখাগুলো হারাতে পারে। তবুও লগআউট করবে?'))return}
+if(tok&&window.google)google.accounts.oauth2.revoke(tok);tok=null;if(K.startsWith('mb_u_'))localStorage.removeItem(K);['mb_link','mb_mail','mb_mode','mb_key'].forEach(k=>localStorage.removeItem(k));K='mb_data';D=def();tab='home';st='';un=!localStorage.mb_pin;lock();render()}
 function sched(){clearTimeout(sched.t);if(!localStorage.mb_link)return;sched.t=setTimeout(async()=>{if(!tok)return setSt('সংযুক্ত করলে সিঙ্ক হবে');try{await up();setSt('✓ সিঙ্ক হয়েছে')}catch(e){setSt('সিঙ্ক ব্যর্থ')}},2500)}
 
 render();lock();
