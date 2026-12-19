@@ -176,7 +176,10 @@ function wipe(){if(confirm('সব ডেটা মুছে যাবে। ন
 /* ---------- Google Drive (শুধু অ্যাপের নিজস্ব লুকানো ফোল্ডার) ---------- */
 function setSt(s){st=s;render()}
 function gInit(){if(tc||!window.google||CID.startsWith('YOUR'))return;tc=google.accounts.oauth2.initTokenClient({client_id:CID,scope:'https://www.googleapis.com/auth/drive.appdata https://www.googleapis.com/auth/userinfo.email',callback:async r=>{if(r.error){setSt('আবার সংযুক্ত করো');return}tok=r.access_token;setTimeout(()=>{tok=null;render()},(r.expires_in-60)*1e3);localStorage.mb_link=1;await onLogin()},error_callback:()=>setSt('আবার সংযুক্ত করো')})}
-function gLogin(){gInit();if(!tc)return toast(CID.startsWith('YOUR')?'Client ID বসানো হয়নি':'Google লোড হচ্ছে, একটু পরে চেষ্টা করো');tc.requestAccessToken()}
+function gLogin(){if(CID.startsWith('YOUR'))return toast('Client ID বসানো হয়নি');$('#m').innerHTML=`<div class="ov" style="z-index:70" onclick="if(event.target==this)$('#m').innerHTML=''"><div class="sheet"><div style="display:grid;justify-items:center;gap:6px;text-align:center;margin-bottom:14px">${logo()}<h3>Google Drive ব্যাকআপের অনুমতি</h3></div>
+<div class="card"><p>✅ শুধু Money Bag-এর নিজস্ব লুকানো ফোল্ডারে তোমার ব্যাকআপ জমা হবে।</p><p style="margin-top:8px">🔒 তোমার Drive-এর অন্য কোনো ফাইল দেখা বা বদলানোর ক্ষমতা অ্যাপের থাকবে না।</p><p style="margin-top:8px">👤 ইমেইল শুধু তোমার হিসাব অন্যদের থেকে আলাদা রাখতে ব্যবহার হবে।</p><p style="margin-top:8px">🚪 যেকোনো সময় সেটিংস থেকে লগআউট করা যাবে।</p></div>
+<div class="row" style="justify-content:center"><button class="btn" onclick="gAuth()">অনুমতি দিচ্ছি</button><button class="btn dng" onclick="$('#m').innerHTML=''">এখন না</button></div></div></div>`}
+function gAuth(){$('#m').innerHTML='';gInit();if(!tc)return toast('Google লোড হচ্ছে, একটু পরে চেষ্টা করো');tc.requestAccessToken()}
 const gf=(u,o={})=>fetch(u,{...o,headers:{...o.headers,Authorization:'Bearer '+tok}}).then(r=>{if(!r.ok)throw r.status;return r});
 const find=async()=>(await(await gf('https://www.googleapis.com/drive/v3/files?spaces=appDataFolder&q='+encodeURIComponent("name='moneybag.json'")+'&fields=files(id)')).json()).files[0];
 async function up(){const x=await find(),b='mbx',meta=x?{}:{name:'moneybag.json',parents:['appDataFolder']};await gf('https://www.googleapis.com/upload/drive/v3/files'+(x?'/'+x.id:'')+'?uploadType=multipart',{method:x?'PATCH':'POST',headers:{'Content-Type':'multipart/related; boundary='+b},body:`--${b}\r\nContent-Type: application/json\r\n\r\n${JSON.stringify(meta)}\r\n--${b}\r\nContent-Type: application/json\r\n\r\n${JSON.stringify(D)}\r\n--${b}--`})}
@@ -187,8 +190,8 @@ localStorage.mb_mode='g';lock();render();const x=await find();
 if(x){const c=await(await gf('https://www.googleapis.com/drive/v3/files/'+x.id+'?alt=media')).json();
 if((c.updated||0)>D.updated){if((!D.tx.length&&!D.accounts.length)||confirm('তোমার Drive-এ নতুন ডেটা পাওয়া গেছে। এটা এই ডিভাইসে রিস্টোর করবো?')){D=Object.assign(def(),c);localStorage.setItem(K,JSON.stringify(D))}else await up()}else if((c.updated||0)<D.updated)await up()}else await up();
 setSt('✓ সিঙ্ক হয়েছে')}catch(e){setSt('সিঙ্ক ব্যর্থ')}}
-const cloudClick=()=>tok?gSync():gLogin();
-async function gSync(){if(!tok)return gLogin();try{await up();setSt('✓ সিঙ্ক হয়েছে')}catch(e){setSt('সিঙ্ক ব্যর্থ')}}
+const cloudClick=()=>tok?gSync():gAuth();
+async function gSync(){if(!tok)return gAuth();try{await up();setSt('✓ সিঙ্ক হয়েছে')}catch(e){setSt('সিঙ্ক ব্যর্থ')}}
 async function gOut(){if(!confirm('লগআউট করবে? ডেটা তোমার Drive-এ থাকবে, আবার লগইন করলেই ফিরে আসবে। এই ডিভাইস থেকে কপিটা মুছে যাবে।'))return;try{if(tok)await up()}catch(e){if(!confirm('সিঙ্ক হয়নি, তাই নতুন লেখাগুলো হারাতে পারে। তবুও লগআউট করবে?'))return}
 if(tok&&window.google)google.accounts.oauth2.revoke(tok);tok=null;if(K.startsWith('mb_u_'))localStorage.removeItem(K);['mb_link','mb_mail','mb_mode','mb_key'].forEach(k=>localStorage.removeItem(k));K='mb_data';D=def();tab='home';st='';un=!localStorage.mb_pin;lock();render()}
 function sched(){clearTimeout(sched.t);if(!localStorage.mb_link)return;sched.t=setTimeout(async()=>{if(!tok)return setSt('সংযুক্ত করলে সিঙ্ক হবে');try{await up();setSt('✓ সিঙ্ক হয়েছে')}catch(e){setSt('সিঙ্ক ব্যর্থ')}},2500)}
