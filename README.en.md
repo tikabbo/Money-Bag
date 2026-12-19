@@ -9,7 +9,7 @@ A free web app for tracking your personal income and expenses. Nothing to downlo
 
 ### 🔗 Try it now: [tikabbo.github.io/Money-Bag](https://tikabbo.github.io/Money-Bag/)
 
-> The app interface is in Bangla.
+> The app is available in **Bangla and English**. Choose your language on first launch and change it any time in Settings.
 
 ---
 
@@ -27,6 +27,7 @@ A free web app for tracking your personal income and expenses. Nothing to downlo
 | 📤 **Export & import** | Excel, PDF and CSV export, CSV import, JSON backup and restore |
 | 🔒 **Security** | PIN lock |
 | 🎨 **Themes** | Light, dark and automatic, responsive from phone to desktop |
+| 🌐 **Languages** | Bangla and English, switchable in Settings (more languages can be added) |
 
 ## ☁️ Where your data lives
 
@@ -49,7 +50,7 @@ A free web app for tracking your personal income and expenses. Nothing to downlo
 - No ads, no analytics, no tracking.
 - The developer runs no server or database, so your records cannot be seen by the developer.
 - Google sign-in requests only the app's own Drive folder (`drive.appdata`) and your email address (`userinfo.email`). The app has no access to any other file in your Drive.
-- Details: [Privacy Policy](privacy.html) · [Terms of Service](terms.html) (written in Bangla, with a short English summary in the privacy policy)
+- Details: [Privacy Policy](privacy.html) · [Terms of Service](terms.html) (available in Bangla and English)
 
 ## 🛠️ Host it yourself
 

@@ -11,9 +11,10 @@ h1,h2{font-family:'Baloo Da 2','Hind Siliguri',sans-serif;line-height:1.3}h1{fon
 .wm{font-family:'Baloo Da 2',sans-serif;font-weight:800;font-size:22px}.wm em{font-style:normal;color:var(--acc)}
 .box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:6px 18px 18px;margin-top:18px}
 .mut{color:var(--mut);font-size:14px}a{color:inherit}hr{border:0;border-top:1px solid var(--line);margin:30px 0}
+.lg{display:flex;gap:6px;float:right}.lg button{border:1px solid var(--line);background:var(--card);color:var(--tx);border-radius:20px;padding:4px 14px;cursor:pointer;font:inherit}.lg .on{background:var(--tx);color:var(--bg)}
 </style></head><body><main>
-<a href="./" class="wm" style="text-decoration:none">Money <em>Bag</em></a>
-<h1>গোপনীয়তা নীতি</h1><p class="mut">Privacy Policy · সর্বশেষ হালনাগাদ: ১৯ ডিসেম্বর ২০২৬</p>
+<div class="lg"><button id="b-bn" onclick="L('bn')">বাংলা</button><button id="b-en" onclick="L('en')">English</button></div><a href="./" class="wm" style="text-decoration:none">Money <em>Bag</em></a>
+<div data-l="bn"><h1>গোপনীয়তা নীতি</h1><p class="mut">Privacy Policy · সর্বশেষ হালনাগাদ: ১৯ ডিসেম্বর ২০২৬</p>
 <div class="box"><h2>সংক্ষেপে</h2>
 <p>Money Bag একটি ব্যক্তিগত আয়-ব্যয়ের হিসাবের ওয়েব অ্যাপ। আমাদের কোনো সার্ভার বা ডেটাবেস নেই। তোমার হিসাব ডেভেলপার বা অন্য কেউ দেখতে পায় না। অ্যাপে কোনো বিজ্ঞাপন, অ্যানালিটিক্স বা ট্র্যাকিং নেই।</p>
 <p class="mut">In short: Money Bag has no servers, no ads and no analytics. Your data stays in your own browser and, if you choose to sign in, in your own Google Drive. The developer cannot see it.</p>
@@ -37,6 +38,33 @@ h1,h2{font-family:'Baloo Da 2','Hind Siliguri',sans-serif;line-height:1.3}h1{fon
 <li>Drive-এর ব্যাকআপ আর অ্যাপের অনুমতি সরাতে <a href="https://myaccount.google.com/connections">myaccount.google.com/connections</a> থেকে Money Bag বেছে অ্যাক্সেস তুলে নাও।</li></ul>
 <h2>৬. শিশুদের তথ্য</h2><p>অ্যাপটি ১৩ বছরের কম বয়সীদের জন্য তৈরি নয়।</p>
 <h2>৭. পরিবর্তন</h2><p>নীতিতে বদল হলে এই পেজে নতুন তারিখসহ হালনাগাদ করা হবে।</p>
-<h2>৮. যোগাযোগ</h2><p>প্রশ্ন থাকলে লেখো: <a href="mailto:astronauttariqul@gmail.com">astronauttariqul@gmail.com</a></p></div>
-<p class="mut" style="margin-top:36px"><a href="./">অ্যাপে ফিরে যাও</a> · <a href="privacy.html">গোপনীয়তা নীতি</a> · <a href="terms.html">শর্তাবলি</a><br>Developer: TI · <a href="mailto:astronauttariqul@gmail.com">astronauttariqul@gmail.com</a></p>
+<h2>৮. যোগাযোগ</h2><p>প্রশ্ন থাকলে লেখো: <a href="mailto:astronauttariqul@gmail.com">astronauttariqul@gmail.com</a></p></div></div>
+<div data-l="en"><h1>Privacy Policy</h1><p class="mut">সর্বশেষ হালনাগাদ / Last updated: 19 December 2026</p>
+<div class="box"><h2>In short</h2>
+<p>Money Bag is a personal income and expense tracking web app. We run no server or database of our own, so the developer cannot see your records. The app has no ads, no analytics and no tracking.</p>
+<h2>1. What data is kept, and where</h2>
+<p>The transactions, accounts, dues, budgets, goals and notes you enter are stored in your device's browser storage (localStorage). Your PIN is stored on that device only, as a hash, and is never sent anywhere.</p>
+<h2>2. Sign in with Google (optional)</h2>
+<p>The app works fully without signing in. If you do sign in, we ask for two permissions:</p>
+<ul><li><b>Drive app data folder</b> (<code>drive.appdata</code>): to read and write a backup file in Money Bag's own hidden folder. The app cannot see or change any other file in your Drive.</li>
+<li><b>Email address</b> (<code>userinfo.email</code>): only to keep each person's records separate on a device and to show which account you are connected with in Settings.</li></ul>
+<p>The backup file lives in your own Google account's storage. We do not receive it, store it or share it with anyone.</p>
+<h2>3. Third-party services</h2>
+<ul><li>Google Identity Services and Google Drive API: for sign-in and backup.</li>
+<li>Google Fonts: to load the app's fonts. Your IP address may be sent to Google when this happens.</li>
+<li>cdnjs (SheetJS): the export library is loaded only when you export to Excel.</li></ul>
+<h2>4. Use of Google API data</h2>
+<p>Money Bag's use of information received from Google APIs adheres to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements. The data is used only to provide the app's backup and restore feature. It is never used for advertising or sold.</p>
+<h2>5. Your control</h2>
+<ul><li>You can log out at any time from Settings. The copy of your data on that device is then erased.</li>
+<li>The "Delete all" button erases the data on your device.</li>
+<li>To remove the app's access to your Google account, open <a href="https://myaccount.google.com/connections">myaccount.google.com/connections</a>, choose Money Bag and remove access.</li></ul>
+<h2>6. Children</h2><p>The app is not intended for children under 13.</p>
+<h2>7. Changes</h2><p>If this policy changes, this page will be updated with a new date.</p>
+<h2>8. Contact</h2><p>Questions? Write to <a href="mailto:astronauttariqul@gmail.com">astronauttariqul@gmail.com</a></p></div></div>
+<p class="mut" style="margin-top:36px"><a href="./">অ্যাপে ফিরে যাও / Back to the app</a> · <a href="privacy.html">গোপনীয়তা নীতি / Privacy</a> · <a href="terms.html">শর্তাবলি / Terms</a><br>Developer: TI · <a href="mailto:astronauttariqul@gmail.com">astronauttariqul@gmail.com</a></p>
+<script>
+function L(l){document.querySelectorAll('[data-l]').forEach(e=>e.hidden=e.dataset.l!=l);['bn','en'].forEach(k=>document.getElementById('b-'+k).classList.toggle('on',k==l));document.documentElement.lang=l;try{localStorage.mb_lang=l}catch(e){}}
+(function(){var q=(location.search.match(/lang=(bn|en)/)||[])[1],h=(location.hash.match(/(bn|en)/)||[])[1],s;try{s=localStorage.mb_lang}catch(e){}L(q||h||(s=='en'||s=='bn'?s:(navigator.language||'').slice(0,2)=='bn'?'bn':'en'))})();
+</script>
 </main></body></html>
