@@ -74,7 +74,7 @@ input,select{background:var(--bg);border:1px solid var(--line);border-radius:12p
 <div id="m"></div><div id="toast"></div>
 <input type="file" id="fi" accept=".json" hidden onchange="imp(this)">
 <script>
-/* ===== কনফিগ: 190179622092-j1vevhs7184q854p301ti2hi3g9q62aj.apps.googleusercontent.com===== */
+/* ===== কনফিগ: Google Cloud থেকে পাওয়া Client ID এখানে বসাও ===== */
 const CID='190179622092-j1vevhs7184q854p301ti2hi3g9q62aj.apps.googleusercontent.com';
 /* ================================================================ */
 let K=localStorage.mb_key||'mb_data';
@@ -189,12 +189,12 @@ if(localStorage.mb_mode=='guest'&&!D.tx.length&&!D.accounts.length&&(old.tx.leng
 localStorage.mb_mode='g';lock();render();const x=await find();
 if(x){const c=await(await gf('https://www.googleapis.com/drive/v3/files/'+x.id+'?alt=media')).json();
 if((c.updated||0)>D.updated){if((!D.tx.length&&!D.accounts.length)||confirm('তোমার Drive-এ নতুন ডেটা পাওয়া গেছে। এটা এই ডিভাইসে রিস্টোর করবো?')){D=Object.assign(def(),c);localStorage.setItem(K,JSON.stringify(D))}else await up()}else if((c.updated||0)<D.updated)await up()}else await up();
-setSt('✓ সিঙ্ক হয়েছে')}catch(e){setSt('সিঙ্ক ব্যর্থ')}}
+setSt('✓ সিঙ্ক হয়েছে')}catch(e){setSt('সিঙ্ক ব্যর্থ (কোড: '+(e&&e.message||e)+')')}}
 const cloudClick=()=>tok?gSync():gAuth();
-async function gSync(){if(!tok)return gAuth();try{await up();setSt('✓ সিঙ্ক হয়েছে')}catch(e){setSt('সিঙ্ক ব্যর্থ')}}
+async function gSync(){if(!tok)return gAuth();try{await up();setSt('✓ সিঙ্ক হয়েছে')}catch(e){setSt('সিঙ্ক ব্যর্থ (কোড: '+(e&&e.message||e)+')')}}
 async function gOut(){if(!confirm('লগআউট করবে? ডেটা তোমার Drive-এ থাকবে, আবার লগইন করলেই ফিরে আসবে। এই ডিভাইস থেকে কপিটা মুছে যাবে।'))return;try{if(tok)await up()}catch(e){if(!confirm('সিঙ্ক হয়নি, তাই নতুন লেখাগুলো হারাতে পারে। তবুও লগআউট করবে?'))return}
 if(tok&&window.google)google.accounts.oauth2.revoke(tok);tok=null;if(K.startsWith('mb_u_'))localStorage.removeItem(K);['mb_link','mb_mail','mb_mode','mb_key'].forEach(k=>localStorage.removeItem(k));K='mb_data';D=def();tab='home';st='';un=!localStorage.mb_pin;lock();render()}
-function sched(){clearTimeout(sched.t);if(!localStorage.mb_link)return;sched.t=setTimeout(async()=>{if(!tok)return setSt('সংযুক্ত করলে সিঙ্ক হবে');try{await up();setSt('✓ সিঙ্ক হয়েছে')}catch(e){setSt('সিঙ্ক ব্যর্থ')}},2500)}
+function sched(){clearTimeout(sched.t);if(!localStorage.mb_link)return;sched.t=setTimeout(async()=>{if(!tok)return setSt('সংযুক্ত করলে সিঙ্ক হবে');try{await up();setSt('✓ সিঙ্ক হয়েছে')}catch(e){setSt('সিঙ্ক ব্যর্থ (কোড: '+(e&&e.message||e)+')')}},2500)}
 
 render();lock();
 let n=0;const iv=setInterval(()=>{if(window.google||++n>40){clearInterval(iv);gInit();if(tc&&localStorage.mb_link)tc.requestAccessToken({prompt:'none'})}},300);
