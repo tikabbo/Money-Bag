@@ -1,5 +1,5 @@
 /* Money Bag service worker: network-first, falls back to the cache when offline */
-const V='mb-v2',CORE=['./','index.html','manifest.json','icon-192.png','icon-512.png','apple-touch-icon.png','privacy.html','terms.html','fonts/baloo-da-2-bengali-600-normal.woff2','fonts/baloo-da-2-bengali-800-normal.woff2','fonts/baloo-da-2-latin-600-normal.woff2','fonts/baloo-da-2-latin-800-normal.woff2','fonts/fonts.css','fonts/hind-siliguri-bengali-400-normal.woff2','fonts/hind-siliguri-bengali-500-normal.woff2','fonts/hind-siliguri-bengali-600-normal.woff2','fonts/hind-siliguri-latin-400-normal.woff2','fonts/hind-siliguri-latin-500-normal.woff2','fonts/hind-siliguri-latin-600-normal.woff2'];
+const V='mb-v3',CORE=['./','index.html','manifest.json','icon-192.png','icon-512.png','apple-touch-icon.png','privacy.html','terms.html','fonts.css'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>Promise.all(CORE.map(u=>c.add(u).catch(()=>{})))).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{

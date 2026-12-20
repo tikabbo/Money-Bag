@@ -70,7 +70,7 @@
 | `index.html` | পুরো অ্যাপ |
 | `privacy.html`, `terms.html` | গোপনীয়তা নীতি ও শর্তাবলি |
 | `manifest.json`, `icon-192.png`, `icon-512.png`, `apple-touch-icon.png` | হোম স্ক্রিনে যোগ করার আইকন ও সেটিং |
-| `fonts/` | অ্যাপের ফন্ট (Hind Siliguri, Baloo Da 2), যাতে অফলাইনেও একই ফন্ট দেখায় |
+| `fonts.css` | অ্যাপের ফন্ট (Hind Siliguri, Baloo Da 2) ভেতরে বসানো, যাতে অফলাইনেও একই ফন্ট দেখায় |
 | `sw.js` | সার্ভিস ওয়ার্কার, ইন্টারনেট ছাড়া অ্যাপ খুলতে সাহায্য করে |
 
 ## 📄 লাইসেন্স
