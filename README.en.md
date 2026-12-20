@@ -72,10 +72,14 @@ The app is a single file (`index.html`) with no build step.
 | `index.html` | The whole app |
 | `privacy.html`, `terms.html` | Privacy policy and terms of service |
 | `manifest.json`, `icon-192.png`, `icon-512.png`, `apple-touch-icon.png` | Home screen icons and settings |
+| `fonts/` | The app's fonts (Hind Siliguri, Baloo Da 2), so it looks the same offline |
+| `sw.js` | Service worker, lets the app open without an internet connection |
 
 ## 📄 License
 
 Released under the [MIT License](LICENSE). You may use, modify and share the code, as long as you keep the original copyright notice.
+
+**Fonts:** Hind Siliguri and Baloo Da 2, used under the SIL Open Font License 1.1.
 
 ## 👤 Developer
 

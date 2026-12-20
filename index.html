@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#14284b">
 <link rel="icon" href="">
 <link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Money Bag">
-<link href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@600;800&family=Hind+Siliguri:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="fonts/fonts.css">
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <style>
 :root{--bg:#f2f5fa;--card:#fff;--tx:#14213a;--mut:#6a7690;--pri:#14284b;--on:#fff;--acc:#f2b134;--inc:#16a06a;--exp:#e5484d;--line:#e2e8f2;--h1:#14284b;--h2:#274b86;--hx:#fff}
@@ -255,6 +255,7 @@ async function flush(){if(!tok){setSt('⚠ সিঙ্ক বাকি, এখ�
 if(applyRec())save();render();lock();
 try{navigator.storage.persist()}catch(e){}
 document.documentElement.lang=LANG();new MutationObserver(()=>{if(!trBusy)doTr()}).observe(document.body,{childList:true,subtree:true,characterData:true});doTr();
+if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 document.addEventListener('visibilitychange',()=>{if(!localStorage.mb_link)return;if(document.hidden){clearTimeout(sched.t);if(pend&&tok)up().then(()=>pend=0).catch(()=>{})}else if(!tok)reauth()});
 addEventListener('online',()=>{if(localStorage.mb_link)tok?flush():reauth()});
 document.addEventListener('click',()=>{if(!ft&&localStorage.mb_link&&!tok&&tc){ft=1;reauth('')}},true);
