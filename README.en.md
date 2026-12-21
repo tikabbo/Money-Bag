@@ -52,19 +52,6 @@ A free web app for tracking your personal income and expenses. Nothing to downlo
 - Google sign-in requests only the app's own Drive folder (`drive.appdata`) and your email address (`userinfo.email`). The app has no access to any other file in your Drive.
 - Details: [Privacy Policy](privacy.html) · [Terms of Service](terms.html) (available in Bangla and English)
 
-## 🛠️ Host it yourself
-
-The app is a single file (`index.html`) with no build step.
-
-1. Fork or download this repository.
-2. In GitHub go to **Settings → Pages**, choose **Deploy from a branch → main → /(root)** and save.
-3. To enable Google sign-in, in the [Google Cloud Console](https://console.cloud.google.com):
-   - Enable the Google Drive API.
-   - Set up the OAuth consent screen.
-   - Create an OAuth Client ID of type **Web application** and add your site's domain (for example `https://username.github.io`) under Authorized JavaScript origins.
-   - Put your Client ID in the `const CID='...'` line near the top of `index.html`. A Client ID is not a secret.
-4. Without a Client ID the app still works fully, just without Google sign-in.
-
 ## 📁 Files
 
 | File | Purpose |

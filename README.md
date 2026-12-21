@@ -50,19 +50,6 @@
 - Google লগইনে শুধু অ্যাপের নিজস্ব Drive ফোল্ডার (`drive.appdata`) আর ইমেইল ঠিকানা (`userinfo.email`) চাওয়া হয়। Drive-এর অন্য কোনো ফাইলে অ্যাপের প্রবেশাধিকার নেই।
 - বিস্তারিত: [গোপনীয়তা নীতি](privacy.html) · [শর্তাবলি](terms.html) (বাংলা ও English দুই ভাষায়)
 
-## 🛠️ নিজে হোস্ট করতে চাইলে
-
-অ্যাপটি একটি ফাইলেই (`index.html`) তৈরি, কোনো বিল্ড বা ইনস্টলেশন লাগে না।
-
-1. এই রিপোজিটরি ফর্ক বা ডাউনলোড করুন।
-2. GitHub-এ **Settings → Pages**-এ গিয়ে **Deploy from a branch → main → /(root)** বেছে সেভ করুন।
-3. Google লগইন চালাতে চাইলে [Google Cloud Console](https://console.cloud.google.com)-এ:
-   - Google Drive API চালু করুন।
-   - OAuth consent screen বানান।
-   - **Web application** ধরনের OAuth Client ID বানান। Authorized JavaScript origins-এ আপনার সাইটের ডোমেইন দিন (যেমন `https://username.github.io`)।
-   - `index.html`-এর শুরুর দিকের `const CID='...'` লাইনে আপনার Client ID বসান। Client ID গোপন কিছু নয়।
-4. Client ID না বসালেও অ্যাপ লগইন ছাড়া পুরোপুরি চলবে।
-
 ## 📁 ফাইল তালিকা
 
 | ফাইল | কাজ |
