@@ -247,6 +247,17 @@ nav button{font-size:10.5px}nav .on{color:#34608c}nav .on span{background:#e3eef
 .dots i.on{background:#34608c}.deckHint{color:#34608c}[data-t=dark] .deckHint{color:#a9cfe9}
 @media(min-width:800px){nav{left:0;right:auto;bottom:0;border-radius:0}.fab{bottom:30px;right:30px;transform:none}}
 @media(max-width:380px){.hero h1{font-size:32px}.dcard{height:126px}.quick button{min-height:66px}}
+.qpick{display:flex;flex-direction:column;gap:8px;max-height:58vh;overflow:auto;padding:2px}
+.qrow{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:1px solid var(--line);background:var(--card);border-radius:17px;padding:11px 13px;cursor:pointer;color:var(--tx)}
+.qrow .qic{width:42px;height:42px;flex:0 0 42px;display:grid;place-items:center;border-radius:14px;color:#34608c;background:#e3eef7}
+[data-t=dark] .qrow .qic{background:#1b3656;color:#a9cfe9}
+.qrow .qname{flex:1;font-weight:700;font-size:16px}
+.qrow .qstate{font-size:12.5px;font-weight:700;padding:5px 11px;border-radius:20px;background:var(--line);color:var(--mut)}
+.qrow.on{border-color:#34608c;box-shadow:0 8px 20px rgba(14,34,62,.12)}
+.qrow.on .qstate{background:#0e223e;color:#eef4fa}
+[data-t=dark] .qrow.on{border-color:#7fb3d9}[data-t=dark] .qrow.on .qstate{background:#c4e0f4;color:#0e223e}
+.segLabel{font-weight:700;margin:10px 2px 6px}
+
 </style>
 </head>
 <body>
@@ -327,7 +338,7 @@ return `<h2>সেটিংস</h2>
 /* ---------- ফর্ম ---------- */
 const fld=(x,F)=>{const g=()=>typeof x.o=='function'?x.o():x.o;
 if(x.t=='icons')return `<div class="ig">${Object.keys(IC).map(k=>`<button class="${F[x.k]==k?'on':''}" onclick="FM.set('${x.k}','${k}',1)">${ico(k,22)}</button>`).join('')}</div>`;
-if(x.t=='seg')return `<div class="seg">${x.o.map(([v,l])=>`<button class="${F[x.k]==v?'on':''}" onclick="FM.set('${x.k}','${v}',1)">${l}</button>`).join('')}</div>`;
+if(x.t=='seg')return `${x.l?`<p class="segLabel">${esc(x.l)}</p>`:''}<div class="seg">${x.o.map(([v,l])=>`<button class="${F[x.k]==v?'on':''}" onclick="FM.set('${x.k}','${v}',1)">${l}</button>`).join('')}</div>`;
 if(x.t=='sel'){const o=g(),c=o.find(([v])=>v==F[x.k])||o[0]||['',''];return `<div class="fl">${x.l}<button type="button" class="pk" onclick="FM.pick('${x.k}')"><span class="cn">${x.ic?ic(c[0],18):''}${esc(c[1])}</span><span>▾</span></button></div>`}
 if(x.t=='date'){const v=F[x.k];return `<div class="fl">${x.l}<button type="button" class="pk" onclick="FM.cal('${x.k}')"><span>${v?new Date(v+'T12:00:00').toLocaleDateString(LOC(),{day:'numeric',month:'long',year:'numeric'}):'—'}</span><span>›</span></button></div>`}
 if(x.t=='area')return `<label>${x.l}<textarea rows="5" oninput="FM.set('${x.k}',this.value)">${esc(F[x.k]??'')}</textarea></label>`;
@@ -473,9 +484,11 @@ const accOFreq=()=>freqAccs().map(a=>[a.id,a.name]);
 function lastDefaults(){const l=D.set.lastTx||{},a=D.accounts.find(x=>x.id==l.acc)||freqAccs()[0]||D.accounts[0];let cat=l.cat&&D.cats.expense.includes(l.cat)?l.cat:freqCats('expense')[0];return{acc:a?a.id:'',cat}}
 function quickCats(){if(D.set.quickHidden)return[];const chosen=(D.set.quickCats||[]).filter(c=>D.cats.expense.includes(c));const pool=chosen.length?chosen:['বাজার','যাতায়াত','খাবার','বিল'].filter(c=>D.cats.expense.includes(c));const extra=freqCats('expense').filter(c=>!pool.includes(c));return pool.concat(extra).slice(0,4)}
 function quickAdd(cat){addTx(null,{cat})}
-function editQuick(){const F={};D.cats.expense.forEach((c,i)=>F['c'+i]=(D.set.quickCats||[]).includes(c)?'yes':'no');
-const fields=D.cats.expense.map((c,i)=>({k:'c'+i,l:c,t:'seg',o:[['no','বন্ধ'],['yes','চালু']]}));
-form('শর্টকাট বেছে নাও',fields,F,F=>{const chosen=D.cats.expense.filter((c,i)=>F['c'+i]=='yes');if(chosen.length>4)return toast('সর্বোচ্চ ৪টি বেছে নাও');D.set.quickCats=chosen;D.set.quickHidden=false})}
+let quickSel=[];
+function editQuick(){quickSel=(D.set.quickCats||[]).filter(c=>D.cats.expense.includes(c));drawQuick()}
+function drawQuick(){$('#m').innerHTML=`<div class="ov" onclick="if(event.target==this)$('#m').innerHTML=''"><div class="sheet"><h3>${mt('শর্টকাট বেছে নাও')}</h3><p class="mut" style="text-align:center;margin:-6px 0 12px">${mt('সর্বোচ্চ ৪টি বেছে নাও')} (${quickSel.length}/4)</p><div class="qpick">${D.cats.expense.map(c=>{const on=quickSel.includes(c);return `<button type="button" class="qrow ${on?'on':''}" onclick="toggleQuick('${esc(c)}')"><span class="qic">${ic(c,22)}</span><span class="qname">${esc(mt(c))}</span><span class="qstate">${mt(on?'চালু':'বন্ধ')}</span></button>`}).join('')}</div><div class="row"><button class="btn" onclick="saveQuick()">${mt('সেভ করো')}</button><button class="btn" onclick="$('#m').innerHTML=''">${mt('হয়ে গেছে')}</button></div></div></div>`}
+function toggleQuick(c){if(quickSel.includes(c))quickSel=quickSel.filter(x=>x!=c);else{if(quickSel.length>=4)return toast('সর্বোচ্চ ৪টি বেছে নাও');quickSel.push(c)}drawQuick()}
+function saveQuick(){D.set.quickCats=quickSel.slice();D.set.quickHidden=false;$('#m').innerHTML='';save()}
 function backupInfo(){const at=+localStorage.mb_backup_at||0,err=localStorage.mb_backup_error||'';const when=at?new Date(at).toLocaleString(LOC(),{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'}):'';
 if(localStorage.mb_link)return `<div class="card backup"><div class="sp"><b>${mt('ব্যাকআপের অবস্থা')}</b><span>${esc(st||mt('সংযুক্ত'))}</span></div><p class="mut">${mt('শেষ সিঙ্ক')}: ${when||mt('এখনো ব্যাকআপ হয়নি')}</p>${err?`<p class="out">${mt('ত্রুটি')}: ${esc(err)}</p><div class="row"><button class="btn sm" onclick="gSync()">${mt('আবার চেষ্টা করো')}</button></div>`:''}<small class="mut">${mt('লোকাল ডেটা নিরাপদ আছে')}</small></div>`;
 const guestAt=+localStorage.mb_guest_backup_at||0,snooze=+localStorage.mb_backup_snooze||0,old=D.tx.length&&(!guestAt||Date.now()-guestAt>14*864e5)&&Date.now()>snooze;

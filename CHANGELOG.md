@@ -7,7 +7,8 @@
 - Compact dashboard: মোট balance, account deck, budget, quick add, সাম্প্রতিক লেনদেন ও floating bottom navigation এক screen-এই ধরে
 - Account deck: wallet pocket-এর মতো stacked card — উপরেরটা পুরো, নিচেরগুলো অগোছালো কিনার উঁকি দিয়ে নাম+balance দেখা যায়; swipe করলে উপরেরটা নিচে যায়, পরেরটা উপরে আসে; dots; top card tap করলে সেই account-এর লেনদেন
 - **একই master logo সব জায়গায়**: Android app icon/adaptive icon, splash, web/PWA icon, favicon, Apple touch icon, header/login/onboarding, privacy/terms, GitHub social preview ও release banner — আলাদা logo variant কোথাও নয়; logo-র পাশে সাদা box নেই
-- প্রথমবার ঢুকলে পুরোনো logo দেখানোর cache fix: versioned logo file (`-v131`), service worker cache `mb-v10`, activate হলে পুরোনো cache মুছে যায়
+- প্রথমবার ঢুকলে পুরোনো logo দেখানোর cache fix: versioned logo file (`-v131`), service worker cache `mb-v11`, activate হলে পুরোনো cache মুছে যায়
+- **শর্টকাট বেছে নাও fix:** প্রতিটি row-তে category icon + নাম + চালু/বন্ধ অবস্থা স্পষ্ট দেখা যায় (আগে শুধু বন্ধ/চালু দেখাত, কোনটা কোন category বোঝা যেত না); সর্বোচ্চ ৪টি, scrollable sheet, Save/Close
 - Feature, data, backup, Google login, PIN, Bangla/English ও offline অপরিবর্তিত
 
 ## v1.3.0 — Premium redesign
