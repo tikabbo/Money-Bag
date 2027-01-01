@@ -3,13 +3,14 @@
 সব গুরুত্বপূর্ণ update-এর তালিকা। নতুন version সবার উপরে।
 
 ## v1.3.1 — Premium final: Color G, account deck ও একই logo সব জায়গায়
+- Soft text: সাদা লেখা চোখে বেশি লাগত, তাই dark mode-এ pure white কমিয়ে soft silver/off-white করা হয়েছে (hero, account card, button, splash সহ); secondary লেখা muted, contrast পড়ার মতো রাখা; light mode-ও check করা; service worker cache `mb-v14`
 - APK install fix: `classes.dex` root-এ ও `resources.arsc` uncompressed/aligned করে repack+sign — Android 10-এ install না হওয়ার সমস্যা ঠিক করা হয়েছে
 - Google login crash fix: full dependency dex (আগের manual dex-এ অনেক class বাদ ছিল), login cancel/fail হলে app বন্ধ না হয়ে message দেখায়; confirm dialog fix
 - Final theme **Color G — Midnight Blue + Sky + Silver**: simple minimal flat premium design পুরো app-এ (home, transactions, add/edit, বাকি/ঋণ, report, settings, onboarding/login, empty state), light ও dark দুই theme-এই
 - Compact dashboard: মোট balance, account deck, budget, quick add, সাম্প্রতিক লেনদেন ও floating bottom navigation এক screen-এই ধরে
 - Account deck: wallet pocket-এর মতো stacked card — উপরেরটা পুরো, নিচেরগুলো অগোছালো কিনার উঁকি দিয়ে নাম+balance দেখা যায়; swipe করলে উপরেরটা নিচে যায়, পরেরটা উপরে আসে; dots; top card tap করলে সেই account-এর লেনদেন
 - **একই master logo সব জায়গায়**: Android app icon/adaptive icon, splash, web/PWA icon, favicon, Apple touch icon, header/login/onboarding, privacy/terms, GitHub social preview ও release banner — আলাদা logo variant কোথাও নয়; logo-র পাশে সাদা box নেই
-- প্রথমবার ঢুকলে পুরোনো logo দেখানোর cache fix: versioned logo file (`-v131`), service worker cache `mb-v13`, activate হলে পুরোনো cache মুছে যায়
+- প্রথমবার ঢুকলে পুরোনো logo দেখানোর cache fix: versioned logo file (`-v131`), service worker cache `mb-v14`, activate হলে পুরোনো cache মুছে যায়
 - **শর্টকাট বেছে নাও fix:** প্রতিটি row-তে category icon + নাম + চালু/বন্ধ অবস্থা স্পষ্ট দেখা যায় (আগে শুধু বন্ধ/চালু দেখাত, কোনটা কোন category বোঝা যেত না); যত খুশি শর্টকাট যোগ করা যায়, home-এ স্লাইড করে সব দেখা যায়, আগে-পরে সাজানো যায় (drag / ↑ ↓), scrollable sheet, Save/Close
 - Feature, data, backup, Google login, PIN, Bangla/English ও offline অপরিবর্তিত
 
