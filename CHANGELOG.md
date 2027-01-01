@@ -3,6 +3,7 @@
 সব গুরুত্বপূর্ণ update-এর তালিকা। নতুন version সবার উপরে।
 
 ## v1.3.1 — Premium final: Color G, account deck ও একই logo সব জায়গায়
+- APK install fix: `classes.dex` root-এ ও `resources.arsc` uncompressed/aligned করে repack+sign — Android 10-এ install না হওয়ার সমস্যা ঠিক করা হয়েছে
 - Final theme **Color G — Midnight Blue + Sky + Silver**: simple minimal flat premium design পুরো app-এ (home, transactions, add/edit, বাকি/ঋণ, report, settings, onboarding/login, empty state), light ও dark দুই theme-এই
 - Compact dashboard: মোট balance, account deck, budget, quick add, সাম্প্রতিক লেনদেন ও floating bottom navigation এক screen-এই ধরে
 - Account deck: wallet pocket-এর মতো stacked card — উপরেরটা পুরো, নিচেরগুলো অগোছালো কিনার উঁকি দিয়ে নাম+balance দেখা যায়; swipe করলে উপরেরটা নিচে যায়, পরেরটা উপরে আসে; dots; top card tap করলে সেই account-এর লেনদেন
