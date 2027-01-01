@@ -1,0 +1,40 @@
+# Money Bag — Update Log
+
+সব গুরুত্বপূর্ণ update-এর তালিকা। নতুন version সবার উপরে।
+
+## v1.3.0 — Premium redesign
+- নতুন approved logo (layered wallet, সাদা রেখার ঠিক মাঝখানে M) সব জায়গায়: Android app icon, splash screen, web/PWA icon, favicon, Apple touch icon, app-এর ভিতরের header/login/onboarding, privacy/terms page, GitHub social preview ও release banner
+- বড় app-এর মতো rich premium interface: gradient balance card ও sparkline chart, রঙিন category icon tile, polished card, মাঝখানে বড় `+` সহ bottom navigation
+- Home, transactions, add/edit sheet, বাকি/ঋণ, report, settings, onboarding ও empty state — সব screen নতুন style-এ
+- Light ও dark — দুই theme-ই premium
+- Emoji icon-এর বদলে consistent line icon
+- v1.2.0-এর সব feature ও পুরোনো data/backup compatibility অপরিবর্তিত
+
+## v1.2.0 — সহজ ব্যবহার আপডেট (Phase 1 + Phase 2)
+- 3-tap transaction: amount autofocus, last account/category, expense default, আজকের তারিখ, optional note, amount shortcut
+- Home quick-add shortcut; বেছে নেওয়া ও লুকানো যায়
+- Frequent account/category আগে, note থেকে category suggestion
+- Save/delete Undo, সহজ edit ও transaction duplicate
+- Note/category/account/amount search, month/type/account/category filter ও result total
+- বাকি/ঋণে একই record-এ আরও amount যোগ, addition history, edit/delete, due date, original + added + paid/received + remaining
+- Backup/sync status, last backup time, error ও Retry; guest JSON backup reminder
+- Simple home: মোট balance, আজকের খরচ, মাসের বাকি বাজেট
+- Due/loan, recurring ও budget 80%/100% reminder; আলাদা toggle, Android notification ও web/in-app fallback
+- Plain-language report insight, top expense category ও category transaction drill-down
+- Onboarding ও empty-state action button
+- Android fingerprint/face unlock (support থাকলে), PIN fallback ও lock timing preference
+- পুরোনো local data ও JSON backup restore backward-compatible; Google Drive appdata backup, offline, Bangla/English ও PIN আগের মতো
+
+## v1.0.1 — Google Sign-In Fix
+- Android APK-তে Google login-এর Error 400: invalid_request / Access blocked সমস্যার fix
+- Embedded WebView-এর ভিতরে web Google OAuth বন্ধ; Android-এ Google Play services native AuthorizationClient
+- শুধু Drive appdata ও email scope; client secret APK-তে নেই, access token log/native storage-এ রাখা হয় না
+- Web/PWA login ও offline local data আগের মতো
+- একই Google Cloud project-এ Android OAuth client প্রয়োজন (package `io.github.tikabbo.moneybag`)
+
+## v1.0.0 — First Android Release
+- প্রথম Android APK release
+- Existing Money Bag web app offline ব্যবহারের জন্য APK-তে bundled
+- Native Android WebView wrapper, local data storage, portrait layout, app icon ও splash screen
+- JSON/CSV import Android file picker দিয়ে, export Downloads folder-এ
+- Internet permission শুধু optional Google Drive sync ও online export-এর জন্য
