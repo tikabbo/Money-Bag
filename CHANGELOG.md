@@ -2,6 +2,14 @@
 
 সব গুরুত্বপূর্ণ update-এর তালিকা। নতুন version সবার উপরে।
 
+## v1.3.1 — Premium final: Color G, account deck ও একই logo সব জায়গায়
+- Final theme **Color G — Midnight Blue + Sky + Silver**: simple minimal flat premium design পুরো app-এ (home, transactions, add/edit, বাকি/ঋণ, report, settings, onboarding/login, empty state), light ও dark দুই theme-এই
+- Compact dashboard: মোট balance, account deck, budget, quick add, সাম্প্রতিক লেনদেন ও floating bottom navigation এক screen-এই ধরে
+- Account deck: wallet pocket-এর মতো stacked card — উপরেরটা পুরো, নিচেরগুলো অগোছালো কিনার উঁকি দিয়ে নাম+balance দেখা যায়; swipe করলে উপরেরটা নিচে যায়, পরেরটা উপরে আসে; dots; top card tap করলে সেই account-এর লেনদেন
+- **একই master logo সব জায়গায়**: Android app icon/adaptive icon, splash, web/PWA icon, favicon, Apple touch icon, header/login/onboarding, privacy/terms, GitHub social preview ও release banner — আলাদা logo variant কোথাও নয়; logo-র পাশে সাদা box নেই
+- প্রথমবার ঢুকলে পুরোনো logo দেখানোর cache fix: versioned logo file (`-v131`), service worker cache `mb-v10`, activate হলে পুরোনো cache মুছে যায়
+- Feature, data, backup, Google login, PIN, Bangla/English ও offline অপরিবর্তিত
+
 ## v1.3.0 — Premium redesign
 - নতুন approved logo (layered wallet, সাদা রেখার ঠিক মাঝখানে M) সব জায়গায়: Android app icon, splash screen, web/PWA icon, favicon, Apple touch icon, app-এর ভিতরের header/login/onboarding, privacy/terms page, GitHub social preview ও release banner
 - বড় app-এর মতো rich premium interface: gradient balance card ও sparkline chart, রঙিন category icon tile, polished card, মাঝখানে বড় `+` সহ bottom navigation
